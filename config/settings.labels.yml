@@ -1,0 +1,63 @@
+# Labels for core/config/plugin.osticket.settings.yml, merged into the Settings page.
+site:
+  label: Site of this workspace
+  info: 'The osTicket site the dashboard works, as <folder>/<project> (dev/helpdesk): only a site this workspace builds, as osTicket''s own API can only create tickets. `bash cmd-tools-osticket-cli.sh <site> --connect <agent>` sets it.'
+url:
+  label: osTicket address
+  info: 'The site''s address, for the links to its tickets: https://<name>.ddev.site. No trailing slash.'
+username:
+  label: Agent
+  info: 'The username of the agent the dashboard reads (and, with writes on, writes) as.'
+password:
+  label: Agent's password
+  info: 'osTicket checks it on every call, so the dashboard acts as that agent and sees what it sees. `--connect` writes it. Never printed.'
+allow_writes:
+  label: Writes to osTicket (tickets)
+  info: 'Off: the AI works on a branch and nothing is written to the site. On: you may add an internal note to a ticket (the agents see it, the client is not mailed), change its status (Open, Resolved, Closed), assign it, and open a new one, each a click after a preview, each a line in actions.log.'
+  options:
+    "false": "Off — nothing is written to osTicket (default)"
+    "true": "On — each write is your click after a preview"
+max_agents:
+  label: Author sessions at once
+  info: 'How many AI sessions may work tickets at the same time. Each is a whole session in a project.'
+  number: { min: 1, max: 8, step: 1 }
+default_scope:
+  label: Default department
+  info: 'The name of the department a workspace project works against when it remembers none, as Support.'
+scopes:
+  label: Departments the list may switch to
+  info: 'A list of department names. Empty is any department the agent works in. Edit it in the Raw YAML tab.'
+work_in:
+  label: Where the AI works
+  info: 'A new branch in the project (a running site shows the change), or a git worktree outside the workspace folders (the project stays as it is).'
+  options:
+    branch: "A branch in the project (default)"
+    worktree: "A worktree outside the workspace folders"
+sandbox:
+  label: Sandbox for the author session
+  info: 'Required: Claude Code''s sandboxed Bash (no network, credentials denied), and no session without it. On Ubuntu 24.04 bubblewrap needs its AppArmor profile (see the tracker''s README). Off: your choice, said in the form.'
+  options:
+    required: "Required (default)"
+    "off": "Off — the session is not sandboxed"
+network_domains:
+  label: Domains the sandbox allows
+  info: 'The package registries the project needs (registry.npmjs.org, repo.packagist.org…). None by default. Edit it in the Raw YAML tab.'
+allow_web:
+  label: Web tools in the author session
+  info: 'WebFetch and WebSearch. Off by default: a link in a ticket is not opened.'
+  options:
+    "false": "Off (default)"
+    "true": "On"
+comments_from:
+  label: Thread entries the AI reads
+  info: 'Members: only the agents'' replies and internal notes (default). All: the clients'' messages too. None.'
+  options:
+    members: "The agents' replies and notes (default)"
+    all: "All entries"
+    none: "No entries"
+outsider_items:
+  label: Tickets from outside
+  info: 'A client''s ticket: a client may be anyone who writes in. Analyze: analyze only, unless you tick a confirmation that names them. Refuse: analyze only.'
+  options:
+    analyze: "Analyze only, unless confirmed by name (default)"
+    refuse: "Analyze only"

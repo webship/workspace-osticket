@@ -1,0 +1,119 @@
+{
+  "name": "@webship.co/workspace-osticket",
+  "version": "1.0.0",
+  "description": "osTicket for Webship Workspace: the builder (`cmd-osticket-project.sh`, a site of the open-source helpdesk ticket system on the Workspace's php stack, from osTicket's code at the release it pins, deployed and installed by osTicket's own tools), its tool (`cmd-tools-osticket-cli.sh`), the default agents and client and sample tickets, the tickets of the sites it builds as work items of the Workspace's trackers, and its AI agents, skills, commands and prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-osticket.git"
+  },
+  "workspacePlugin": {
+    "name": "osticket",
+    "label": "osTicket",
+    "summary": "A builder for osTicket sites (helpdesk) on the php stack; the tickets of the sites it builds as work items",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "typeActions": {
+      "osticket": [
+        "sites",
+        "code"
+      ]
+    },
+    "settingsFile": "plugin.osticket.settings.yml",
+    "settingsTemplate": "config/plugin.osticket.settings.yml",
+    "labels": "config/settings.labels.yml",
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-osticket-project.sh",
+        "commands/cmd-tools-osticket-cli.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-osticket.sh"
+      ],
+      "args": [
+        "scripts/args/arg-osticket.sh",
+        "scripts/args/arg-osticket-cli.sh"
+      ],
+      "machine": [
+        "scripts/osticket-site.php",
+        "scripts/osticket-install.php",
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/osticket-site-builder.md",
+        "ai/agents/osticket-tester.md",
+        "ai/agents/osticket-ticket-worker.md"
+      ],
+      "skills": [
+        "ai/skills/osticket-scenarios"
+      ],
+      "commands": [
+        "ai/commands/osticket-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/osticket-build-and-test.md",
+        "ai/prompts/osticket-ticket-to-branch.md"
+      ]
+    },
+    "features": [
+      "features/osticket.feature",
+      "features/osticket-runtimes.feature"
+    ],
+    "featuresSite": "cmd-osticket-project.sh ci-osticket --install --add-users --sample-content --runtime docker"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "config",
+    "features",
+    "scripts",
+    "testing",
+    "README.md"
+  ],
+  "dependencies": {
+    "@webship.co/workspace-tracker": "^1.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.11",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
