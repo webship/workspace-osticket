@@ -124,7 +124,7 @@ test('osTicket\'s own installer, from a 0600 answers file removed after; then se
     const r = bash(script, dir);
     return { dir, out: r.out };
   };
-  const done = run('osTicket v1.18.5 is installed.');
+  const done = run('\x1b[0mosTicket v1.18.5 is installed.\r');
   assert.match(done.out, /^install: 0$/m);
   assert.match(done.out, /^answers: gone$/m);
   assert.match(done.out, /^setup\/: gone$/m);
@@ -138,7 +138,7 @@ test('osTicket\'s own installer, from a 0600 answers file removed after; then se
   assert.deepStrictEqual([answers.username, answers.passwd, answers.admin_email, answers.helpdesk_url, answers.dbhost], ['webmaster', 'The.Secret-9', 'webmaster@example.com', 'https://site.test/', 'db']);
   const failed = run('passwd: Password too short');
   assert.match(failed.out, /^install: 1$/m);
-  assert.match(failed.out, /osTicket's installer did not complete:/);
+  assert.match(failed.out, /osTicket's installer did not complete \(exit status 0\):/);
   assert.doesNotMatch(failed.out, /Password too short/, 'a line of the installer about the password is not repeated');
   assert.match(failed.out, /^answers: gone$/m, 'the answers go even when the install fails');
   assert.match(failed.out, /^setup\/: there$/m, 'an installer that did not complete keeps setup/');

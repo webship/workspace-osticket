@@ -278,8 +278,11 @@ print(json.dumps({"name": e["OSTICKET_ANSWER_NAME"], "helpdesk_url": e["OSTICKET
   out="$(osticket_exec "php /var/www/html/${OSTICKET_FILES}/osticket-install.php /var/www/html/${OSTICKET_DOCROOT} /var/www/html/${answers}" < /dev/null 2>&1)" || status=$? ;
   rm -f "${answers}" ;
   [ ! -e "${answers}" ] || { echo "The answers file ${answers} could not be removed: remove it by hand." ; return 1 ; } ;
-  if [ "${status}" -ne 0 ] || ! printf '%s\n' "${out}" | grep -q "^osTicket ${OSTICKET_RELEASE} is installed\.$" ; then
-    echo "osTicket's installer did not complete:" ;
+  # A runtime's exec may end its lines with a carriage return, and its own exit status may not be the script's (Podman's
+  # do): the installer's script says "osTicket <release> is installed." only when the install went through.
+  out="$(printf '%s\n' "${out}" | tr -d '\r' | sed -e 's/\x1b\[[0-9;]*[A-Za-z]//g')" ;
+  if ! printf '%s\n' "${out}" | grep -q "osTicket ${OSTICKET_RELEASE} is installed\.\s*$" ; then
+    echo "osTicket's installer did not complete (exit status ${status}):" ;
     printf '%s\n' "${out}" | grep -v -i -e 'passw' | tail -n 12 ;
     return 1 ;
   fi
