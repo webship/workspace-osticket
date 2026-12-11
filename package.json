@@ -1,6 +1,6 @@
 {
   "name": "@webship.co/workspace-osticket",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "osTicket for Webship Workspace: the builder (`cmd-osticket-project.sh`, a site of the open-source helpdesk ticket system on the Workspace's php stack, from osTicket's code at the release it pins, deployed and installed by osTicket's own tools), its tool (`cmd-tools-osticket-cli.sh`), the default agents and client and sample tickets, the tickets of the sites it builds as work items of the Workspace's trackers, and its AI agents, skills, commands and prompts.",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
@@ -111,7 +111,7 @@
     "i18n"
   ],
   "dependencies": {
-    "@webship.co/workspace-tracker": "^1.0.2"
+    "@webship.co/workspace-tracker": "^1.0.3"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
