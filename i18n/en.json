@@ -1,0 +1,14 @@
+[
+  "--install --add-users --sample-content` from a sites folder (dev, test, sandboxes, demos):",
+  ", set by the site's tool --connect)",
+  ".ddev.site (the staff panel at /scp/), or with `--runtime docker`, `podman` or `kubernetes` at the address the runtime gives it.",
+  "` points the dashboard's osTicket at the site as that agent (its password in the plugin's settings, never shown).",
+  "` sets up webship-js with the osTicket step pack; `--run` runs the suite.",
+  "`bash cmd-osticket-project.sh",
+  "`bash cmd-tools-osticket-cli.sh",
+  "`bash cmd-tools-testing.sh",
+  "and `--connect",
+  "From the Webship Workspace",
+  "on DDEV at https://",
+  "OSTICKET"
+]
