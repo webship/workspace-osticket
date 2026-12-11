@@ -51,7 +51,7 @@ test('the manifest names the platform, and every file it names ships', () => {
   assert.deepStrictEqual(manifest.scripts.machine.map((f: string) => path.basename(f)), ['osticket-site.php', 'osticket-install.php', 'site.feature']);
   assert.deepStrictEqual(manifest.features, ['features/osticket.feature', 'features/osticket-runtimes.feature']);
   assert.strictEqual(manifest.featuresSite, 'cmd-osticket-project.sh ci-osticket --install --add-users --sample-content --runtime docker', 'CI builds a site on Docker Compose for the features');
-  assert.deepStrictEqual(pkg.dependencies, { '@webship.co/workspace-tracker': '^1.0.2' });
+  assert.deepStrictEqual(pkg.dependencies, { '@webship.co/workspace-tracker': '^1.0.3' });
   assert.ok(manifest.summary.length <= 110, 'the catalogue line shows at most 110 characters');
 });
 
