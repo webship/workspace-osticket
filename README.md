@@ -208,6 +208,10 @@ site as it found it.
 | Prompt | `osticket-build-and-test` | Build a site and prove it with its first feature |
 | Prompt | `osticket-ticket-to-branch` | Work a ticket on a branch |
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 ISC (see `LICENSE`). osTicket itself is GPL-2.0: the plugin fetches osTicket's own code at its release and carries none
