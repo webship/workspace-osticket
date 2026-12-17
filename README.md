@@ -1,5 +1,9 @@
 # @webship.co/workspace-osticket
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-osticket) · [GitHub](https://github.com/webship/workspace-osticket) · [Issues](https://github.com/webship/workspace-osticket/issues) · [Releases](https://github.com/webship/workspace-osticket/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/osticket) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 osTicket, the open-source helpdesk ticket system, for the [Webship Workspace](https://github.com/webship/workspace), a
 container-based workspace (DDEV by default). The plugin brings:
 
@@ -27,6 +31,8 @@ bash core/scripts/plugins.sh --activate osticket --with-needs
 bash core/scripts/plugins.sh --install osticket --with-needs
 bash core/scripts/plugins.sh --configure osticket
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require osticket --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 ## What it needs
 
@@ -211,6 +217,19 @@ site as it found it.
 ## Sponsor
 
 Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of osTicket (the build makes them with its own tools).
+
+| User | Role in osTicket | What they can do |
+| --- | --- | --- |
+| `owner` | agent, administrator | Helpdesk admin, all departments |
+| `developer` | agent, Expanded Access | Works tickets of its departments |
+| `viewer` | agent, View only | Reads tickets |
+| `requester` | user (client portal) | Opens and follows own tickets |
+
+Roles as osTicket documents them: https://docs.osticket.com/en/latest/Admin/Agents/Roles.html
 
 ## License
 
